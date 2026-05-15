@@ -65,6 +65,8 @@ onMounted(async () => {
     .then((queryChatboxRes) => {
       // 處理響應結果
       console.log('queryChatboxRes', queryChatboxRes.data)
+      console.log(123);
+
     })
     .catch((error) => {
       console.error('Error loading queryChatboxRes data:', error)
