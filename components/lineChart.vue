@@ -86,8 +86,8 @@ const initOrUpdateChart = () => {
     },
     tooltip: {
       show: true, trigger: props.tooltipTrigger,
-      backgroundColor: 'rgba(25, 48, 64, 0.9)', // 深色背景（匹配原图）
-      borderColor: '#00c9a7', // 边框颜色（青色）
+      backgroundColor: 'rgba(42, 16, 72, 0.92)',
+      borderColor: '#c084fc',
       borderWidth: 1, // 边框宽度
       textStyle: {
         color: '#fff', // 文字颜色（白色）

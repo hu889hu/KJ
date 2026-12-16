@@ -71,7 +71,7 @@ const updateChart = () => {
       {
         type: 'pictorialBar',
         data: [max],
-        itemStyle: { color: '#193040' },
+        itemStyle: { color: '#2a1548' },
         animationDuration: 0,
         symbolRepeat: 'fixed',
         symbol: 'roundRect',

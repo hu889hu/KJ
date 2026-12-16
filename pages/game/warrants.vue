@@ -10,6 +10,10 @@ const socketConnected = ref(false)
 const serverTime = ref({})
 const productList = ref([])
 const isFirstGet = ref(false)
+const chartAreaGradient = [
+  { offset: 0, color: 'rgba(232, 121, 249, 0.9)' },
+  { offset: 1, color: 'rgba(46, 16, 84, 0.08)' }
+]
 
 
 const productUpdate = [
@@ -288,8 +292,8 @@ onUnmounted(() => {
 </script>
 <template>
   <div class="page">
-    <RainBackground :drop-count="10" :min-speed="5" :max-speed="8" drop-color="hsl(200, 100%, 50%)"
-      gradient-start="#13769a" gradient-end=" #090723" />
+    <RainBackground :drop-count="10" :min-speed="5" :max-speed="8" drop-color="hsl(272, 90%, 76%)"
+      gradient-start="rgba(216, 180, 254, 0.78)" gradient-end="rgba(126, 34, 206, 0.06)" />
     <header>
       <div class="header-box">
         <h2>Data System</h2>
@@ -339,11 +343,11 @@ onUnmounted(() => {
         </div>
         <div>
           <br>
-          <progressStrip :val="85" :max="100" con="活躍率" color="#09c4ca" />
+          <progressStrip :val="85" :max="100" con="活躍率" color="#a855f7" />
           <br>
-          <progressStrip :val="77" :max="100" con="流動率" color="#09c4ca" />
+          <progressStrip :val="77" :max="100" con="流動率" color="#c084fc" />
           <br>
-          <progressStrip :val="93" :max="100" con="整合數" color="#09c4ca" />
+          <progressStrip :val="93" :max="100" con="整合數" color="#7c3aed" />
         </div>
       </div>
       <div class="game-box">
@@ -406,7 +410,7 @@ onUnmounted(() => {
           <li>
             <h5>Semiconductor</h5>
             <span>Activity Level</span>
-            <em class="activityLevel" style="color: #f29701">{{ randomGenerators[9].currentNumber }}</em>
+            <em class="activityLevel" style="color: #e879f9">{{ randomGenerators[9].currentNumber }}</em>
           </li>
           <li>
             <h5>Integrated circuit </h5>
@@ -425,22 +429,22 @@ onUnmounted(() => {
             <div class="execution-item">
               <h5>轉換率</h5>
               <div class="schedule1">
-                <waves :value="0.78" :label="'89%'" />
+                <waves :value="0.78" :label="'89%'" :colors="['#6d28d9', '#c084fc']" />
               </div>
               <div class="base"></div>
             </div>
             <div class="execution-item">
               <h5>獲利率</h5>
               <div class="schedule1">
-                <waves :value="0.78" :label="'89%'" />
+                <waves :value="0.78" :label="'89%'" :colors="['#a21caf', '#f0abfc']" />
               </div>
               <div class="base"></div>
             </div>
           </div>
         </div>
         <div class="line-cart">
-          <lineChart :data-length="29" :max-value="25" lineColor="#34a39a" :tooltip-trigger="'item'"
-            :y-axis-name="'builder'" />
+          <lineChart :data-length="29" :max-value="25" lineColor="#e879f9" :tooltip-trigger="'item'"
+            :y-axis-name="'builder'" :area-gradient="chartAreaGradient" />
         </div>
       </div>
     </div>
@@ -458,7 +462,21 @@ onUnmounted(() => {
   width: 100%
   height: 100vh
   overflow-x: hidden
-  background: #000 url(@/assets/images/kj-game/53bg.png) center / 100% 100%
+  background-color: #14081f
+  background-image: url(@/assets/images/kj-game/warrants-bg.jpg)
+  background-repeat: no-repeat
+  background-position: center center
+  background-size: cover
+  background-attachment: fixed
+  &::after
+    content: ''
+    position: fixed
+    inset: 0
+    z-index: 1
+    pointer-events: none
+    background: rgba(14, 6, 32, 0.58)
+  :deep(.rain-background)
+    opacity: 0.42
   @media (max-width: 752px)
     height: auto
   header
@@ -467,11 +485,21 @@ onUnmounted(() => {
     width: 100%
     height: 110px
     z-index: 3
-    background: url(@/assets/images/kj-game/53titlebg.png) center / cover
+    background: none
     display: flex
     align-items: center
     justify-content: center
+    &::before
+      content: ''
+      position: absolute
+      inset: 0
+      background: url(@/assets/images/kj-game/53titlebg.png) center / cover
+      filter: hue-rotate(96deg) saturate(1.45) brightness(1.08)
+      pointer-events: none
+      z-index: 0
     .header-box
+      position: relative
+      z-index: 1
       text-align: center
       color: #fff
       font-weight: 500
@@ -480,7 +508,7 @@ onUnmounted(() => {
       h4
         font-size: 17px
       h2,h4,a
-        background-image: -webkit-linear-gradient(bottom, #86919e, #fff)
+        background-image: -webkit-linear-gradient(bottom, #c4b5fd, #fff)
         -webkit-background-clip: text
         -webkit-text-fill-color: transparent
   footer
@@ -489,22 +517,32 @@ onUnmounted(() => {
     width: 100%
     height: 91px
     z-index: 3
-    background: url(@/assets/images/kj-game/53bottomsjbg.png) center / cover
+    background: none
     display: flex
     align-items: center
     justify-content: center
     padding: 0 20px 20px
+    &::before
+      content: ''
+      position: absolute
+      inset: 0
+      background: url(@/assets/images/kj-game/53bottomsjbg.png) center / cover
+      filter: hue-rotate(78deg) saturate(1.25) brightness(0.96)
+      pointer-events: none
+      z-index: 0
     .footer-box
+      position: relative
+      z-index: 1
       text-align: center
       color: #fff
       h5
-        background-image: -webkit-linear-gradient(bottom, #86919e, #fff)
+        background-image: -webkit-linear-gradient(bottom, #ddd6fe, #fff)
         -webkit-background-clip: text
         -webkit-text-fill-color: transparent
         font-size: .8438rem
       p
         font-size: .625rem
-        color: #0ac1c7
+        color: #e9d5ff
   .section1
     position: relative
     z-index: 2
@@ -517,21 +555,31 @@ onUnmounted(() => {
       display: block
       height: auto
     .box-title
+      position: relative
       width: 100%
       height: 50px
-      background: url(@/assets/images/kj-game/title.png) no-repeat center / cover
-      background-size: 100%
+      background: none
       color: #fff
       text-align: center
       font-size: 0.9rem
+      &::before
+        content: ''
+        position: absolute
+        inset: 0
+        background: url(@/assets/images/kj-game/title.png) no-repeat center / 100% 100%
+        filter: hue-rotate(108deg) saturate(1.5) brightness(1.06)
+        pointer-events: none
+        z-index: 0
       h5
+        position: relative
+        z-index: 1
         line-height: 50px
     .game-left
       .left-items
         padding-bottom: 20px
         .item
           position: relative
-          background: url(@/assets/images/kj-game/border.png) no-repeat center / 100% 100%
+          background: none
           display: flex
           justify-content: center
           gap: 25px
@@ -541,6 +589,14 @@ onUnmounted(() => {
           padding-left: 30px
           padding-top: 6%
           height: 60px
+          &::after
+            content: ''
+            position: absolute
+            inset: 0
+            background: url(@/assets/images/kj-game/border.png) no-repeat center / 100% 100%
+            filter: hue-rotate(100deg) saturate(1.35) brightness(1.04)
+            pointer-events: none
+            z-index: 0
           &::before
             content: ''
             position: absolute
@@ -549,16 +605,26 @@ onUnmounted(() => {
             width: 30px
             height: 30px
             background: url(@/assets/images/kj-game/green.png) no-repeat center / 100% 100% !important
+            filter: hue-rotate(155deg) saturate(1.5) brightness(1.05)
+            z-index: 2
           &.active
-            background: url(@/assets/images/kj-game/border2.png) no-repeat center / 100% 100% !important
+            &::after
+              background: url(@/assets/images/kj-game/border2.png) no-repeat center / 100% 100%
+              filter: hue-rotate(248deg) saturate(1.45) brightness(1.06)
             &::before
               background: url(@/assets/images/kj-game/orange.png) no-repeat center / 100% 100% !important
+              filter: hue-rotate(255deg) saturate(1.5) brightness(1.08)
 
           .up
+            position: relative
+            z-index: 1
             width: 7px
             height: 15px
+            filter: hue-rotate(102deg) saturate(1.45) brightness(1.08)
           span
-            color: #fff
+            position: relative
+            z-index: 1
+            color: #f5f3ff
             font-size: 12px
     .game-box
       position: relative
@@ -572,15 +638,17 @@ onUnmounted(() => {
           position: absolute
           z-index: 1
           h4
-            color: #0ac1c7
+            color: #d8b4fe
             font-size: 1rem
             font-family: '宋体'
+            text-shadow: 0 0 12px rgba(168, 85, 247, 0.45)
             @media (max-width: 752px)
               font-size: 0.8rem
           h1
             font-family: 'LCdd'
             font-size: 2rem
-            color: #f29701
+            color: #f0abfc
+            text-shadow: 0 0 14px rgba(232, 121, 249, 0.4)
             @media (max-width: 752px)
               font-size: 1.2rem
         .inner1
@@ -597,12 +665,20 @@ onUnmounted(() => {
           left: 75%
       .total-container
         position: relative
-        background: url(https://upload.comethike.com/uploads/1759837388027.png) no-repeat 20% top / 130% 90%
+        background: none
         width: 100%
         height: 100%
         display: flex
         align-items: center
         justify-content: center
+        &::before
+          content: ''
+          position: absolute
+          inset: 0
+          background: url(https://upload.comethike.com/uploads/1759837388027.png) no-repeat 20% top / 130% 90%
+          filter: hue-rotate(88deg) saturate(1.25) brightness(0.92)
+          pointer-events: none
+          z-index: 0
         .earth-container
           position: absolute
           top: 50%
@@ -616,9 +692,18 @@ onUnmounted(() => {
           margin-top: 100px
           width: 450px
           height: 450px
-          background: url(@/assets/images/kj-game/earth1.png) no-repeat center / 100% 100%
+          background: none
+          &::before
+            content: ''
+            position: absolute
+            inset: 0
+            background: url(@/assets/images/kj-game/earth1.png) no-repeat center / 100% 100%
+            filter: hue-rotate(86deg) saturate(1.2) brightness(1.04)
+            pointer-events: none
+            z-index: 0
           .earth-inner
             position: relative
+            z-index: 1
             width: 70%
             height: auto
             .text
@@ -628,7 +713,7 @@ onUnmounted(() => {
               width: 100%
               padding: 40px 30px 0
               text-align: left
-              color: #003c63
+              color: #4c1d95
               h4
                 font-size: 1.2rem
               h2
@@ -643,6 +728,7 @@ onUnmounted(() => {
           transform-style: preserve-3d
           background: url(@/assets/images/kj-game/53gqbottomleft.png) no-repeat center
           background-size: 100%
+          filter: hue-rotate(78deg) saturate(1.35) brightness(1.05)
           // transform: translateX(-50%) rotateX(75deg)
           animation: rotate4 2s linear infinite
         .cicle2
@@ -654,6 +740,7 @@ onUnmounted(() => {
           transform-style: preserve-3d
           background: url(@/assets/images/kj-game/53gqbottomleft.png) no-repeat center
           background-size: 100%
+          filter: hue-rotate(98deg) saturate(1.4) brightness(1.04)
           // transform: translateX(-50%) rotateX(75deg)
           animation: rotate3 2s linear infinite
         .cicle3
@@ -665,6 +752,7 @@ onUnmounted(() => {
           transform-style: preserve-3d
           background: url(@/assets/images/kj-game/53gqbottomleft.png) no-repeat center
           background-size: 100%
+          filter: hue-rotate(118deg) saturate(1.3) brightness(1.06)
           // transform: translateX(-50%) rotateX(75deg)
           animation: rotate4 2s linear infinite
         .cicle4
@@ -676,6 +764,7 @@ onUnmounted(() => {
           transform-style: preserve-3d
           background: url(@/assets/images/kj-game/circle.png) no-repeat center
           background-size: 100%
+          filter: hue-rotate(90deg) saturate(1.25) brightness(1.05)
           // transform: translateX(-50%) rotateX(75deg)
           animation: rotate3 12s linear infinite
         .cicle5,.cicle6,.cicle7,.cicle8
@@ -688,39 +777,55 @@ onUnmounted(() => {
           margin-left: -2.5rem
           border-radius: 50%
           text-align: center
+          h4, p
+            position: relative
+            z-index: 1
           h4
             font-size: 1.8rem
           p
             font-size: 1rem
             white-space: nowrap
+          &::before
+            content: ''
+            position: absolute
+            inset: 0
+            background-repeat: no-repeat
+            background-position: center
+            background-size: 100%
+            pointer-events: none
+            z-index: 0
         .cicle5
-          background: url(@/assets/images/kj-game/circle1.png) no-repeat
-          background-size: 100%
           animation: rotate5 20s linear infinite
-          color: #f29701
+          color: #f0abfc
           font-family: 'LCdd'
           font-size: 1.5rem
           padding: 30px
           text-align: center
+          &::before
+            background-image: url(@/assets/images/kj-game/circle1.png)
+            filter: hue-rotate(242deg) saturate(1.4) brightness(1.05)
           
         .cicle6
-          background: url(@/assets/images/kj-game/circle2.png) no-repeat
-          background-size: 100%
           padding: 30px
           animation: rotate6 20s linear infinite
-          color: #0ac1c7
+          color: #c4b5fd
+          &::before
+            background-image: url(@/assets/images/kj-game/circle2.png)
+            filter: hue-rotate(102deg) saturate(1.45) brightness(1.05)
         .cicle7
-          background: url(@/assets/images/kj-game/circle1.png) no-repeat
-          background-size: 100%
           padding: 30px
-          color: #f29701
+          color: #e879f9
           animation: rotate7 20s linear infinite
+          &::before
+            background-image: url(@/assets/images/kj-game/circle1.png)
+            filter: hue-rotate(258deg) saturate(1.35) brightness(1.08)
         .cicle8
-          background: url(@/assets/images/kj-game/circle2.png) no-repeat
-          background-size: 100%
           padding: 30px
-          color: #0ac1c7
+          color: #a78bfa
           animation: rotate8 20s linear infinite
+          &::before
+            background-image: url(@/assets/images/kj-game/circle2.png)
+            filter: hue-rotate(118deg) saturate(1.3) brightness(1.02)
     .game-right
       ul
         padding: 20px 5%
@@ -737,18 +842,28 @@ onUnmounted(() => {
             margin-bottom: 16px
           em
             font-size: 1rem
-            color: #0ac1c7
+            color: #c084fc
             font-weight: 500
             font-style: normal
       .execution
+        position: relative
         width: 100%
         height: 25%
         overflow: hidden
-        background: url(@/assets/images/kj-game/execution.png) no-repeat left / 80% 100%
+        background: none
+        &::after
+          content: ''
+          position: absolute
+          inset: 0
+          background: url(@/assets/images/kj-game/execution.png) no-repeat left / 80% 100%
+          filter: hue-rotate(94deg) saturate(1.3) brightness(1.02)
+          pointer-events: none
+          z-index: 0
         .execution-box
           display: flex
           justify-content: space-between
           position: relative
+          z-index: 1
           padding-left: 15%
           padding-bottom: 13%
           height: 100%
@@ -757,9 +872,10 @@ onUnmounted(() => {
             position: absolute
             top: 0
             left: 0
+            z-index: 1
             width: 10px
             font-size: .825rem
-            color: #fff
+            color: #f5f3ff
             margin-top: 10px
             margin-left: 14px
           .execution-item
@@ -780,6 +896,7 @@ onUnmounted(() => {
               bottom: -16px
               left: 50%
               background: url(@/assets/images/kj-game/2222.png)  no-repeat center / 100% 100%
+              filter: hue-rotate(110deg) saturate(1.4) brightness(1.05)
               transform-style: preserve-3d
               transform: translateX(-50%) rotateX(75deg)
               animation: rotate2 1s linear infinite

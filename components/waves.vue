@@ -41,7 +41,7 @@ const initChart = () => {
       outline: { show: false },
       backgroundStyle: {
         color: 'transparent',
-        borderColor: '#0ac1c7',
+        borderColor: '#d8b4fe',
         borderWidth: 1,
         shadowColor: 'rgba(0, 0, 0, 0.4)',
         shadowBlur: 20
